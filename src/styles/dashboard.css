@@ -1,0 +1,68 @@
+body { background: linear-gradient(130deg, #f8faff 0%, #f5f7fb 52%, #f8faff 100%); }
+.sidebar { overflow-y: auto; background: rgba(255,255,255,.96); box-shadow: 8px 0 32px rgba(32, 54, 91, .025); overscroll-behavior: contain; }
+.brand { margin: 0 4px; }
+.nav-link { position: relative; border-radius: 9px; transition: background .18s ease, color .18s ease, transform .18s ease; }
+.nav-link:hover { transform: translateX(2px); background: #f3f6fb; }
+.nav-link.nav-active { background: linear-gradient(100deg, #eef4ff, #f5f8ff); color: #285db5; }
+.nav-link.nav-active::before { position: absolute; top: 9px; bottom: 9px; left: 0; width: 3px; border-radius: 0 4px 4px 0; background: #3b76d4; content: ""; }
+.nav-link.nav-active:hover { transform: none; }
+.topbar { background: rgba(255,255,255,.88); box-shadow: 0 3px 14px rgba(27, 45, 76, .025); }
+.icon-button, .table-open { transition: background .16s ease, color .16s ease, transform .16s ease; }
+.icon-button:hover, .table-open:hover { transform: translateY(-1px); }
+.route-transition { animation: page-appear .32s ease both; }
+.page-stack { gap: 25px; }
+.stat-card, .request-card, .panel, .department-card { box-shadow: 0 5px 18px rgba(27, 48, 83, .045); }
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #e8edf5;
+  border-radius: 14px;
+  animation: card-appear .45s ease both;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.stat-card::after { position: absolute; top: -30px; right: -24px; width: 92px; height: 92px; border-radius: 50%; background: rgba(232, 240, 255, .36); content: ""; }
+.stat-card:hover { transform: translateY(-3px); border-color: #d7e3f7; box-shadow: 0 11px 25px rgba(34, 65, 118, .09); }
+.stat-icon { position: relative; z-index: 1; border-radius: 10px; }
+.stat-value { position: relative; z-index: 1; font-variant-numeric: tabular-nums; }
+.stat-label, .stat-note { position: relative; z-index: 1; }
+.button { border-radius: 9px; transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.button:hover { transform: translateY(-1px); }
+.button-primary { box-shadow: 0 4px 11px rgba(37, 99, 235, .13); }
+.button-primary:hover { box-shadow: 0 7px 16px rgba(37, 99, 235, .2); }
+.request-card { border-radius: 13px; animation: card-appear .42s ease both; }
+.request-card:nth-child(2) { animation-delay: 55ms; }
+.request-card:nth-child(3) { animation-delay: 110ms; }
+.panel { border-color: #e8edf5; border-radius: 14px; }
+.panel-heading { padding-top: 21px; }
+.request-table tbody tr { transition: background .16s ease; }
+.request-table tbody tr:hover { background: #f7faff; }
+.status-badge { letter-spacing: .05px; }
+.workload-track i { transition: width .65s cubic-bezier(.2,.8,.2,1); }
+.notification-item, .department-card, .form-card { transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease; }
+.department-card:hover { transform: translateY(-2px); border-color: #d9e5f7; box-shadow: 0 10px 24px rgba(27, 48, 83, .075); }
+.input, .filter-search, .filter-select { transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+.input:focus-visible, button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid rgba(61, 119, 218, .32); outline-offset: 2px; }
+.modal-backdrop { animation: fade-in .16s ease both; backdrop-filter: blur(3px); }
+.modal { animation: card-appear .22s ease both; border: 1px solid #eef1f6; }
+.sidebar-scrim { animation: fade-in .16s ease both; }
+.loader-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; color: #748096; font-size: 11px; }
+.spinner { width: 18px; height: 18px; border: 2px solid #dfe8f7; border-top-color: #477bd2; border-radius: 50%; animation: spin .75s linear infinite; }
+
+@keyframes page-appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes card-appear {
+  from { opacity: 0; translate: 0 9px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
